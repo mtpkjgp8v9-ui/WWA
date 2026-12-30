@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالمي التقني</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#080d12;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:25px;
+  background:#101b22;
+  border-bottom:1px solid #263c39;
+}
+h1 {color:#36e6a0}
+main {padding:20px}
+.card {
+  background:#111d24;
+  border:1px solid #24443a;
+  border-radius:16px;
+  padding:22px;
+  margin:18px 0;
+}
+input {
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  border:1px solid #345448;
+  border-radius:9px;
+  background:#080d12;
+  color:white;
+}
+button {
+  background:#36e6a0;
+  color:#07120d;
+  border:0;
+  padding:14px;
+  border-radius:9px;
+  font-weight:bold;
+  width:100%;
+  margin-top:10px;
+}
+.page {display:none}
+.page.active {display:block}
+nav {
+  display:flex;
+  gap:8px;
+  padding:12px;
+  background:#101b22;
+  position:sticky;
+  bottom:0;
+}
+nav button {font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MY CYBER WORLD</h1>
+<p>مرحباً بك في عالمي التقني</p>
+</header>
+
+<main>
+<section id="login" class="page active">
+<div class="card">
+<h2>تسجيل الدخول التجريبي</h2>
+<input id="username" placeholder="اسم المستخدم">
+<button onclick="login()">دخول</button>
+</div>
+</section>
+
+<section id="home" class="page">
+<div class="card">
+<h2>الرئيسية</h2>
+<p id="welcome">أهلاً بك!</p>
+</div>
+<div class="card">
+<h3>عالم البرمجة</h3>
+<p>تعلم البرمجة واصنع مشاريعك بنفسك.</p>
+</div>
+<div class="card">
+<h3>الأمن السيبراني</h3>
+<p>تعلم حماية التطبيقات واكتشاف الأخطاء وإصلاحها.</p>
+</div>
+</section>
+
+<section id="games" class="page">
+<div class="card">
+<h2>الألعاب</h2>
+<p>هنا سنضع أول لعبة 2D نصنعها معاً.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<div class="card">
+<h2>ملفي الشخصي</h2>
+<p id="profileName"></p>
+</div>
+</section>
+</main>
+
+<nav>
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('games')">الألعاب</button>
+<button onclick="show('profile')">حسابي</button>
+</nav>
+
+<script>
+function show(id) {
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+function login() {
+ let name=document.getElementById('username').value.trim();
+ if(!name) {
+  alert('اكتب اسم المستخدم');
+  return;
+ }
+ document.getElementById('welcome').textContent='أهلاً بك يا '+name;
+ document.getElementById('profileName').textContent=name;
+ show('home');
+}
+</script>
+</body>
+</html>
